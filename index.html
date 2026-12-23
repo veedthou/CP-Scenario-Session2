@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Day and After: A Branching Scenario | Branching Scenario</title>
+<meta name="description" content="Branching scenario for Session 2: Launch and Assemble of the Church PLANT Manual.">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#000000; --muted:#3d4650; --line:#d9d6cc;
+  --accent:#485d70; --accent-ink:#ffffff; --accent-soft:#e9ecef; --brand2:#b4b135; --brand2-ink:#000000;
+  --ok:#0b6b3a; --ok-bg:#e7f4ec; --no:#8a3b0b; --no-bg:#fcefe3; --info:#485d70; --info-bg:#eceff2;
+  --focus:#000000;
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.crumb{font-size:.95rem;margin:0 0 .75rem}
+header.page{background:var(--accent);color:#fff;border-bottom:6px solid var(--brand2);border-radius:10px;padding:1.1rem 1.25rem 1rem}
+header.page h1{font-size:1.75rem;line-height:1.2;margin:.1rem 0 .25rem;color:#fff}
+header.page .eyebrow{margin:0;color:#fff;font-size:.95rem;font-weight:600;letter-spacing:.02em}
+header.page .meta{margin:.25rem 0 0;color:#fff;font-size:.95rem}
+.note{background:var(--info-bg);border-left:4px solid var(--info);padding:.7rem .9rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.97rem}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0 .5rem;margin:0 0 .5rem;border-bottom:1px solid var(--line)}
+.progress label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.25rem}
+progress{width:100%;height:.7rem;accent-color:var(--brand2)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:1rem 0;padding:0}
+.q fieldset{border:0;margin:0;padding:1rem 1.1rem 1.1rem;min-width:0}
+.q legend{padding:0;width:100%;float:left;margin:0 0 .6rem}
+.q legend+*{clear:both}
+.qhead{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;margin-bottom:.35rem}
+.qnum{font-weight:700;font-size:.9rem;color:var(--muted)}
+.qtype{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--brand2);color:var(--brand2-ink);padding:.1rem .5rem;border-radius:999px}
+.qtext{display:block;font-size:1.08rem;font-weight:600}
+.q.done{border-color:var(--ok)}
+.hint{color:var(--muted);font-size:.9rem;margin:.1rem 0 .5rem}
+.opts{list-style:none;margin:0;padding:0}
+.opt{margin:.4rem 0}
+.opt label{display:flex;gap:.65rem;align-items:flex-start;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--card)}
+.opt label:hover{border-color:var(--accent)}
+.opt input{margin-top:.28rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--accent)}
+.opt.good label{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad label{border-color:var(--no);background:var(--no-bg)}
+.mark{font-weight:700;margin-left:auto;white-space:nowrap;padding-left:.5rem}
+.opt.good .mark{color:var(--ok)}
+.opt.bad .mark{color:var(--no)}
+.rows{display:grid;gap:.5rem;margin:.25rem 0}
+.row{display:grid;grid-template-columns:minmax(7rem,1fr) 2fr;gap:.5rem .75rem;align-items:center;padding:.5rem .65rem;border:1px solid var(--line);border-radius:8px}
+.row .lhs{font-weight:600}
+.row.good{border-color:var(--ok);background:var(--ok-bg)}
+.row.bad{border-color:var(--no);background:var(--no-bg)}
+.row .cell{display:flex;gap:.5rem;align-items:center}
+.row .mark{margin-left:0}
+@media (max-width:34rem){.row{grid-template-columns:1fr}}
+select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:6px;padding:.4rem .5rem;max-width:100%}
+select{width:100%}
+.cloze{font-size:1.05rem;line-height:2.4}
+.cloze select{width:auto;min-width:9rem;margin:0 .2rem}
+.cloze .blank.good select{border-color:var(--ok);background:var(--ok-bg)}
+.cloze .blank.bad select{border-color:var(--no);background:var(--no-bg)}
+.cloze .mark{margin:0 .25rem 0 0;padding:0}
+.cloze .good .mark{color:var(--ok)}
+.cloze .bad .mark{color:var(--no)}
+ol.order{list-style:none;margin:.25rem 0;padding:0;counter-reset:n}
+ol.order li{display:flex;gap:.6rem;align-items:center;padding:.5rem .65rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--card);counter-increment:n}
+ol.order li::before{content:counter(n);flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--brand2);color:var(--brand2-ink);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+ol.order li .txt{flex:1}
+ol.order li.good{border-color:var(--ok);background:var(--ok-bg)}
+ol.order li.bad{border-color:var(--no);background:var(--no-bg)}
+.mv{display:flex;gap:.25rem;flex:none}
+.mv button{min-width:2.4rem;min-height:2.4rem;font-size:1rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.mv button:hover:not(:disabled){border-color:var(--accent)}
+.mv button:disabled{opacity:.4;cursor:default}
+textarea{width:100%;min-height:6.5rem;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.btn{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;min-height:2.6rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.07)}
+.btn[hidden]{display:none}
+.fb{margin-top:.8rem;border-radius:8px;padding:0}
+.fb:empty{display:none}
+.fb>div{padding:.7rem .9rem;border-radius:8px;border-left:4px solid}
+.fb .ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb .no{background:var(--no-bg);border-color:var(--no)}
+.fb .info{background:var(--info-bg);border-color:var(--info)}
+.fb strong.lead{display:block;margin-bottom:.15rem}
+.fb .ok strong.lead{color:var(--ok)}
+.fb .no strong.lead{color:var(--no)}
+.fb .info strong.lead{color:var(--info)}
+.ref{display:inline-block;margin-top:.35rem;font-size:.88rem;color:var(--muted)}
+.done-msg{background:var(--ok-bg);border:1px solid var(--ok);border-radius:10px;padding:1rem 1.1rem;margin:1.25rem 0}
+.done-msg h2{margin:.0 0 .3rem;font-size:1.2rem;color:var(--ok)}
+.done-msg[hidden]{display:none}
+nav.lessonnav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 .5rem;font-weight:600}
+footer.page{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* landing page */
+.sessions h2{font-size:1.15rem;margin:1.75rem 0 .5rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.cards a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.cards a:hover{border-color:var(--accent)}
+.cards .t{font-weight:700;color:var(--accent)}
+.cards .m{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.q{transition:border-color .2s}}
+
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .45rem;border-radius:.6rem;background:var(--accent);color:#fff;margin-right:.3rem}
+
+.progress{border-bottom:3px solid var(--brand2)}
+.cards a:hover{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--brand2)}
+.opt label:hover{box-shadow:inset 4px 0 0 var(--brand2)}
+.btn.primary:focus-visible,.btn:focus-visible{outline-color:#000}
+
+.mq{margin:.5rem 0 .2rem;padding:.4rem .7rem;border-left:4px solid var(--brand2);background:rgba(255,255,255,.6);font-size:.95rem}
+.mqlab{font-weight:700}
+
+
+.sc-note{background:var(--info-bg);border-left:4px solid var(--info);padding:.7rem .9rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.97rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin:1rem 0}
+.card h2{margin:.1rem 0 .6rem;font-size:1.25rem}
+.stepline{font-size:.9rem;color:var(--muted);margin:0 0 .4rem;font-weight:600}
+.card ul{margin:.4rem 0 .8rem 1.2rem}
+.choices{display:grid;gap:.6rem;margin:.6rem 0 0;padding:0;list-style:none}
+.choices button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:.7rem .85rem;cursor:pointer}
+.choices button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ask{font-weight:700;margin:1rem 0 .3rem}
+.ending-good{border-color:var(--ok);background:var(--ok-bg)}
+.ending-mixed{border-color:var(--brand2);background:#f7f6e3}
+.ending-bad{border-color:var(--no);background:var(--no-bg)}
+.tagend{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--brand2);color:#000;padding:.1rem .5rem;border-radius:999px;margin-bottom:.4rem}
+blockquote.mq{margin:.6rem 0;padding:.5rem .8rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+.mqlab{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.15rem}
+.pathbox{margin:.8rem 0;padding:.6rem .8rem;border:1px dashed var(--line);border-radius:8px;font-size:.95rem}
+.pathbox ol{margin:.3rem 0 0 1.2rem;padding:0}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btnrow button{font:inherit;font-weight:600;border-radius:8px;padding:.55rem .9rem;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:#fff}
+.btnrow button.sec{background:var(--card);color:var(--accent)}
+
+.tagr{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.1rem .5rem;border-radius:999px;margin-bottom:.4rem;border:1px solid var(--line)}
+.tagr.strong{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.tagr.partial{background:#f7f6e3;color:#000;border-color:var(--brand2)}
+.tagr.weak{background:var(--no-bg);color:var(--no);border-color:var(--no)}
+.deb{margin:1rem 0;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.deb h3{margin:.1rem 0 .3rem;font-size:1rem}
+.deb p{margin:.3rem 0}
+.best{font-size:.95rem;color:var(--muted)}
+.dots{font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <p class="eyebrow">Session 2: Launch and Assemble</p>
+    <h1>Launch Day and After: A Branching Scenario</h1>
+    <p class="meta">Church PLANT Manual, Seminars 4 to 6, pp. 39–55</p>
+  </header>
+  <div class="sc-note"><strong>Make the call.</strong> Choose what you would do at each point and see what happens. You can go back a step or start over as often as you like. Grace Street Church and its people are fictional; the quotations come from the manual, used with the author&rsquo;s permission.</div>
+  <noscript><div class="sc-note">This activity needs JavaScript to run.</div></noscript>
+  <div id="stage" aria-live="polite"></div>
+</div>
+<script>
+const S = {"session": "Session 2: Launch and Assemble", "title": "Launch Day and After: A Branching Scenario", "pages": "Seminars 4 to 6, pp. 39–55", "intro": ["Grace Street Church held its first public service three weeks ago in a rented hall on the east side. Maria Alvarez and the team prepared well, and about 60 people now attend. You are the coach they call as the church moves from launch into assembling a congregation."], "decisions": [{"seminar": "Seminar 4: The Driving Force of the Gospel", "title": "What drives the launch?", "setup": ["The team is planning the next three months of messaging. Daniel wants to lead with a bold vision of a safer, stronger neighborhood. Priya says the gospel should come first. Tom suggests keeping the gospel short and clear, “for the people who are ready,” and spending the rest of the time on programs."], "ask": "What do you advise Maria?", "choices": [{"t": "Let the gospel drive everything: what the church believes, how it sees the neighborhood, and what the church is.", "r": "strong", "result": ["Maria builds the next quarter around the gospel: sermons, small groups, and neighborhood outreach all start from who Jesus is and what he has done. The team finds that the neighborhood vision is still there, but now it comes from the gospel and not the other way around."], "q": ["ultimately what must drive us must be the gospel", 40]}, {"t": "Lead with the vision of a better neighborhood, and present the gospel clearly at each gathering.", "r": "partial", "result": ["People are drawn to the neighborhood vision, and the gospel is heard each week. But when a city program takes over some of the same work, a few volunteers wonder what makes Grace Street different from any other good organization."], "q": ["Some are driven by a vision of a better tomorrow, better neighborhoods, or even better churches.", 40]}, {"t": "Keep the gospel short and ready for conversions, and spend the time on programs.", "r": "weak", "result": ["The programs are busy and well attended. Over time the gospel becomes an introduction people finish and then leave behind. Several members who have been around for a while say they are not sure what they are growing toward."], "q": ["it is so much more than the ABCs of Christianity, it is the A to the Z of the Christian faith", 39]}]}, {"seminar": "Seminar 4: The Driving Force of the Gospel", "title": "A church on the block", "setup": {"strong": ["The church now has a clear center, and neighbors are starting to notice.", "A longtime neighbor, Mr. Okafor, stops Maria after a Sunday service. “You all seem nice,” he says. “But what does this church actually do here during the week?” The question hits home. The team has been focused on the Sunday gathering."], "partial": ["The church has a growing following, and neighbors are starting to notice.", "A longtime neighbor, Mr. Okafor, stops Maria after a Sunday service. “You all seem nice,” he says. “But what does this church actually do here during the week?” The question hits home. The team has been focused on the Sunday gathering."], "weak": ["The church is busy, and neighbors are starting to notice.", "A longtime neighbor, Mr. Okafor, stops Maria after a Sunday service. “You all seem nice,” he says. “But what does this church actually do here during the week?” The question hits home. The team has been focused on the Sunday gathering."]}, "ask": "How should the team think about their church’s role in the neighborhood?", "choices": [{"t": "As God’s embassy on the block, showing the gospel in how they love God, neighbors, and one another.", "r": "strong", "result": ["Maria invites Mr. Okafor to coffee and asks what the neighborhood needs. The team starts showing up in weekday life: a block cleanup, a standing offer to help neighbors with repairs, and open doors on Wednesday evenings. People begin to see the church as part of the neighborhood."], "q": ["the church is God’s embassy on the block", 43]}, {"t": "Invest in clear, strong preaching first. Community involvement can come later.", "r": "partial", "result": ["Sunday preaching is excellent and attendance grows. But Mr. Okafor’s question comes back several times from different neighbors. The team realizes people hear what the church says on Sunday, but have little chance to see how it lives."], "q": ["the gospel is communicated both through the words that we say and the lives that we live", 43]}, {"t": "Make the Sunday gathering great and grow attendance. That is what a church is for.", "r": "weak", "result": ["Sunday is polished and attendance climbs. The team is tired and the neighborhood is largely unaffected. Mr. Okafor says it is a nice building and wishes them well."], "q": ["The mission of the church is not just to gather and grow a group of people", 44]}]}, {"seminar": "Seminar 5: Navigating Culture and Context", "title": "Two groups, one neighborhood", "setup": {"strong": ["The church’s presence in the neighborhood is growing.", "Lena has noticed that two groups live on the same blocks: long-time residents and recent immigrant families. They shop at different stores, gather in different places, and talk about different things. Daniel says, “People are people. We should reach everyone the same way.”"], "partial": ["The church’s presence in the neighborhood is slowly growing.", "Lena has noticed that two groups live on the same blocks: long-time residents and recent immigrant families. They shop at different stores, gather in different places, and talk about different things. Daniel says, “People are people. We should reach everyone the same way.”"], "weak": ["The team realizes it has a lot to learn about the neighborhood.", "Lena has noticed that two groups live on the same blocks: long-time residents and recent immigrant families. They shop at different stores, gather in different places, and talk about different things. Daniel says, “People are people. We should reach everyone the same way.”"]}, "ask": "What does Maria do?", "choices": [{"t": "Spend time listening and learning what matters to each group, and why.", "r": "strong", "result": ["Maria and Lena spend a month visiting the two groups: sitting in the barbershop, visiting the market, and attending a community festival. They learn what each group values, what they are afraid of, and what they hope for. The team’s outreach plans become much more specific."], "q": ["To understand culture, we have to understand what matters to people and why they place value in those things.", 46]}, {"t": "Study demographic reports on the neighborhood and plan outreach from the data.", "r": "partial", "result": ["The data are helpful: ages, languages, income. But they do not explain what people value or fear. The first mailing, written from the reports, lands badly with the recent families, who do not see themselves in it."], "q": ["Ultimately, culture is about values.", 46]}, {"t": "Reach everyone the same way. Treat people the same and avoid emphasizing differences.", "r": "weak", "result": ["The outreach is warm but generic. The long-time residents respond. The recent families, who have different assumptions about welcome, family, and church, do not. The team wonders why half the neighborhood is not coming."], "q": ["Minimizing or ignoring our cultural differences can have harmful effects on the gospel.", 46]}]}, {"seminar": "Seminar 5: Navigating Culture and Context", "title": "Christlikeness, not sameness", "setup": {"strong": ["With deeper understanding, a new family joins the church.", "The family loves the gospel, but their music, dress, and ways of greeting are different from what has become Grace Street’s style. A few longtime members start to say things like, “Once they get to know how we do things here, they’ll fit in.”"], "partial": ["With the data in hand and some missteps behind them, a new family joins the church.", "The family loves the gospel, but their music, dress, and ways of greeting are different from what has become Grace Street’s style. A few longtime members start to say things like, “Once they get to know how we do things here, they’ll fit in.”"], "weak": ["After some missteps, a new family from the recent-immigrant community joins the church.", "The family loves the gospel, but their music, dress, and ways of greeting are different from what has become Grace Street’s style. A few longtime members start to say things like, “Once they get to know how we do things here, they’ll fit in.”"]}, "ask": "How does Maria respond?", "choices": [{"t": "Welcome the family’s culture as part of the church, and keep the focus on Scripture and following Jesus.", "r": "strong", "result": ["Maria tells the congregation, warmly and plainly, that the church is not asking anyone to become someone else. The family leads a song in their own language one Sunday. Some members are stretched, and many are delighted. The shared center becomes Jesus, not a style."], "q": ["pursuing Christlikeness, believers can overcome cultural barriers", 48]}, {"t": "Welcome them, but wait and see whether they adapt over time.", "r": "partial", "result": ["The family is welcomed, but nothing changes in how the church operates. They sense they are guests, not family, and they begin attending irregularly."], "q": ["so we must overcome the cultural barriers of our day", 48]}, {"t": "Ask the family to adopt Grace Street’s way of doing things so the church feels unified.", "r": "weak", "result": ["The family tries, but it feels like a costume. Within a few months, they thank the team and say they will look for a church where they can be themselves."], "q": ["to bring people to Christlikeness, not cultural sameness", 47]}]}, {"seminar": "Seminar 6: Evangelism and Follow-Up", "title": "Growth that isn’t growth", "setup": {"strong": ["By the second quarter, attendance has grown to 95.", "Tom reviews the numbers with Maria. Most of the new people are Christians who left other churches nearby. Tom is thrilled: “We’re growing fast.” But Priya notes that almost no one has come to faith in Christ."], "partial": ["By the second quarter, attendance has grown to 95, though some of the earlier relationships have cooled.", "Tom reviews the numbers with Maria. Most of the new people are Christians who left other churches nearby. Tom is thrilled: “We’re growing fast.” But Priya notes that almost no one has come to faith in Christ."], "weak": ["By the second quarter, attendance has grown to 95, though the team has lost some of its earlier momentum.", "Tom reviews the numbers with Maria. Most of the new people are Christians who left other churches nearby. Tom is thrilled: “We’re growing fast.” But Priya notes that almost no one has come to faith in Christ."]}, "ask": "What does Maria say?", "choices": [{"t": "Warmly welcome those who come, but measure growth by evangelism and new believers joining the family of God.", "r": "strong", "result": ["Maria thanks the newcomers and tells the team that Grace Street will count a different number: people who have come to faith and have been incorporated into the church. The team begins to plan around its own friendships and relationships."], "q": ["evangelism and incorporating new believers into the family of God should be the measure of growth and effectiveness", 49]}, {"t": "Keep recruiting believers from nearby churches and networks. It builds a base quickly.", "r": "partial", "result": ["Attendance keeps rising, and the budget is easier to meet. But the church’s shape is set by who is in the room, and the neighbors who do not know Christ remain mostly outside it."], "q": ["you should avoid the temptation to grow the church by recruiting believers from other churches and relational networks to join your church", 49]}, {"t": "Celebrate. Higher attendance shows that the church plant is working.", "r": "weak", "result": ["The team celebrates, and the numbers look good on paper. A year later, the church has many Christians who attend and few who have come to faith there. Priya’s concern turns out to have been the right one."], "q": ["you should not confuse doing so with true church growth", 49]}]}, {"seminar": "Seminar 6: Evangelism and Follow-Up", "title": "Three new believers", "setup": {"strong": ["Priya’s neighbor Marcus has been talking with friends about Jesus, and three people from his circle, a coworker, his brother, and a neighbor, have just come to faith.", "The team is excited and unsure what to do next. Tom suggests inviting them to Sunday and letting the church’s programs take it from there."], "partial": ["Priya’s neighbor Marcus has been talking with friends about Jesus, and three people from his circle, a coworker, his brother, and a neighbor, have just come to faith.", "The team is excited and unsure what to do next. Tom suggests inviting them to Sunday and letting the church’s programs take it from there."], "weak": ["Priya’s neighbor Marcus has been talking with friends about Jesus, and three people from his circle, a coworker, his brother, and a neighbor, have just come to faith.", "The team is excited and unsure what to do next. Tom suggests inviting them to Sunday and letting the church’s programs take it from there."]}, "ask": "What should the team do?", "choices": [{"t": "Surround them with care: friends, teaching, belonging in the church, and attention to their own relational networks.", "r": "strong", "result": ["Priya, Lena, and Marcus each commit to befriending one of the new believers. They start a small group around the new believers’ own circles of family and friends. A month later, two more people from those circles have joined the conversation."], "q": ["Focus on the oikos even in follow-up activities", 55]}, {"t": "Call each one weekly for a month, invite them to a membership class, and see who connects.", "r": "partial", "result": ["The contact is faithful and the class is useful. But one new believer, who works nights and cannot get to the class, slips away. Without friends and belonging, the system did not catch him."], "q": ["Immediate, consistent contact after decision", 53]}, {"t": "Invite them to Sunday services and let the programs do the rest. Pastoral follow-up can come later.", "r": "weak", "result": ["Two of the three attend a few times and stop. Nobody noticed when they drifted away. The third asks the team why no one has followed up."], "q": ["new converts are vulnerable to attack", 52]}]}], "endings": [{"min": 0.92, "tone": "good", "label": "Strong outcome", "title": "A gospel-centered church taking root", "text": ["Grace Street is becoming what its name suggests: a gospel-centered church, known on the block, learning the culture of its neighbors, and welcoming new believers into the family. The team knows what it is measuring and why."]}, {"min": 0.75, "tone": "good", "label": "Mostly strong outcome", "title": "Healthy roots, a few weak spots", "text": ["Most of your choices set Grace Street on a healthy course. A couple of decisions left gaps, but the team is learning and has the right foundation to correct them."]}, {"min": 0.58, "tone": "mixed", "label": "Mixed outcome", "title": "Growing, but not yet rooted", "text": ["Grace Street has momentum, but some of its growth is shallower than it looks. A few relationships and new believers have been missed, and the neighborhood still does not know the church well. The team has time to adjust."]}, {"min": 0.42, "tone": "mixed", "label": "Strained outcome", "title": "Busy, but off center", "text": ["The church is active, but it is more of an event than a presence. The gospel, the neighborhood, and new believers have each received less attention than they needed. A fresh look at what drives the work could change things."]}, {"min": 0.25, "tone": "bad", "label": "Difficult outcome", "title": "Momentum slipping", "text": ["Several launch-season decisions have left Grace Street with a crowd but little depth. The team is tired, and newcomers have drifted. Rebuilding on the gospel, on the culture around them, and on care for new believers would be a good place to start."]}, {"min": 0, "tone": "bad", "label": "Hard outcome", "title": "A launch that did not take hold", "text": ["Grace Street launched but has not taken root. The gospel, the culture, and new believers were all treated lightly. A team that returns to these three foundations can still build from here."]}], "closing": [["The gospel saves us and sends us.", 44], ["Churches exist to help the lost (non-believers) come to saving faith in the Lord Jesus.", 49]]};
+const stage = document.getElementById('stage');
+const TAG = {strong:'Strong choice', partial:'Partly helpful', weak:'Costly choice'};
+const PTS = {strong:2, partial:1, weak:0};
+let picks = [];   // choice index per decision
+let view = 'decision'; // 'decision' | 'result'
+
+function el(tag, cls, html){ const e = document.createElement(tag); if(cls) e.className = cls; if(html!==undefined) e.innerHTML = html; return e; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function quote(q){ const b = el('blockquote','mq'); b.innerHTML = '<span class="mqlab">In the manual (p. ' + q[1] + ')</span>&ldquo;' + esc(q[0]) + '&rdquo;'; return b; }
+function ratingOf(i){ return S.decisions[i].choices[picks[i]].r; }
+function setupFor(i){
+  const d = S.decisions[i];
+  if(Array.isArray(d.setup)) return d.setup;
+  const prev = i>0 ? ratingOf(i-1) : 'strong';
+  return d.setup[prev] || d.setup.strong;
+}
+function focusTitle(){ const h = document.getElementById('nodetitle'); if(h){ h.focus(); h.scrollIntoView({block:'start'}); } }
+
+function render(){
+  stage.innerHTML = '';
+  const n = picks.length;
+  if(view === 'decision' && n >= S.decisions.length){ return renderEnd(); }
+  if(view === 'decision') return renderDecision(n);
+  return renderResult(n-1);
+}
+function renderDecision(i){
+  const d = S.decisions[i];
+  const card = el('section','card');
+  card.appendChild(el('p','stepline', 'Decision ' + (i+1) + ' of ' + S.decisions.length + ' \u00b7 ' + esc(d.seminar)));
+  const h = el('h2','',esc(d.title)); h.id='nodetitle'; h.tabIndex=-1; card.appendChild(h);
+  if(i===0) S.intro.forEach(p => card.appendChild(el('p','',esc(p))));
+  setupFor(i).forEach(p => card.appendChild(el('p','',esc(p))));
+  card.appendChild(el('p','ask',esc(d.ask)));
+  const ul = el('ul','choices');
+  d.choices.forEach((c,ci) => { const li = el('li'); const b = el('button','',esc(c.t)); b.onclick = () => { picks.push(ci); view='result'; render(); focusTitle(); }; li.appendChild(b); ul.appendChild(li); });
+  card.appendChild(ul);
+  if(i>0){ const row = el('div','btnrow'); const b = el('button','sec','Go back one step'); b.onclick = back; row.appendChild(b); card.appendChild(row); }
+  stage.appendChild(card);
+}
+function renderResult(i){
+  const c = S.decisions[i].choices[picks[i]];
+  const card = el('section','card');
+  card.appendChild(el('span','tagr '+c.r, TAG[c.r]));
+  const h = el('h2','','What happens'); h.id='nodetitle'; h.tabIndex=-1; card.appendChild(h);
+  card.appendChild(el('p','', '<em>You chose:</em> ' + esc(c.t)));
+  c.result.forEach(p => card.appendChild(el('p','',esc(p))));
+  card.appendChild(quote(c.q));
+  const row = el('div','btnrow');
+  const nb = el('button','', i+1 >= S.decisions.length ? 'See how it turned out' : 'Continue'); nb.onclick = () => { view='decision'; render(); focusTitle(); };
+  const bb = el('button','sec','Change my choice'); bb.onclick = () => { picks.pop(); view='decision'; render(); focusTitle(); };
+  row.appendChild(nb); row.appendChild(bb); card.appendChild(row);
+  stage.appendChild(card);
+}
+function renderEnd(){
+  const max = S.decisions.length*2; const sc = picks.reduce((a,p,i)=>a+PTS[ratingOf(i)],0);
+  const e = S.endings.find(x => sc/max >= x.min) || S.endings[S.endings.length-1];
+  const card = el('section','card ending-'+e.tone);
+  card.appendChild(el('span','tagend', esc(e.label)));
+  const h = el('h2','',esc(e.title)); h.id='nodetitle'; h.tabIndex=-1; card.appendChild(h);
+  e.text.forEach(p => card.appendChild(el('p','',esc(p))));
+  S.closing.forEach(q => card.appendChild(quote(q)));
+  card.appendChild(el('h3','', 'Your decisions, and what the manual says'));
+  S.decisions.forEach((d,i) => {
+    const c = d.choices[picks[i]];
+    const box = el('div','deb');
+    box.appendChild(el('span','tagr '+c.r, TAG[c.r]));
+    box.appendChild(el('h3','', (i+1) + '. ' + esc(d.title) + ' <span class="best">(' + esc(d.seminar) + ')</span>'));
+    box.appendChild(el('p','','You chose: ' + esc(c.t)));
+    if(c.r !== 'strong'){
+      const bi = d.choices.findIndex(x => x.r==='strong');
+      box.appendChild(el('p','best','The strongest choice: ' + esc(d.choices[bi].t)));
+      box.appendChild(quote(d.choices[bi].q));
+    } else box.appendChild(quote(c.q));
+    card.appendChild(box);
+  });
+  const row = el('div','btnrow');
+  const b1 = el('button','','Start over'); b1.onclick = () => { picks=[]; view='decision'; render(); focusTitle(); };
+  const b2 = el('button','sec','Go back one step'); b2.onclick = () => back();
+  row.appendChild(b1); row.appendChild(b2); card.appendChild(row);
+  stage.appendChild(card);
+}
+function back(fromEnd){ if(picks.length>0){ picks.pop(); view='decision'; render(); focusTitle(); } }
+render();
+</script>
+</body>
+</html>
